@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victor Adewumi — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F2;
+    --ink: #1A1A18;
+    --ink-muted: #6B6B67;
+    --accent: #1A5276;
+    --accent-light: #D6E4F0;
+    --line: #E0DDD8;
+    --white: #FFFFFF;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 4px;
+    --max: 760px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,245,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  main { padding-top: 60px; }
+  section { padding: 90px 2rem; }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    padding: 80px 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-tag {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #154360; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* Avatar */
+  .hero-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 40px rgba(26,82,118,0.12);
+    overflow: hidden;
+  }
+  .avatar-initials {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .section-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.2rem 0 2.8rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); border-bottom: 1px solid var(--line); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--ink-muted);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    font-size: 0.97rem;
+  }
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .fact-item {
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .fact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+  }
+  .fact-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── SKILLS ── */
+  #skills { border-bottom: 1px solid var(--line); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-group {
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .skill-group:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(26,82,118,0.07);
+  }
+  .skill-group-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: 0.78rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 100px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); border-bottom: 1px solid var(--line); }
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .project-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.4rem;
+    align-items: start;
+    padding: 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 24px rgba(26,82,118,0.08);
+    transform: translateY(-2px);
+  }
+  .project-num {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    padding-top: 2px;
+    opacity: 0.5;
+    min-width: 28px;
+  }
+  .project-body {}
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .stack-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+    font-weight: 400;
+  }
+  .project-arrow {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    padding-top: 4px;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .project-card:hover .project-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  /* ── LEADERSHIP ── */
+  #leadership { border-bottom: 1px solid var(--line); }
+  .leadership-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .leadership-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.6rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .leadership-item:last-child { border-bottom: none; }
+  .leadership-year {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding-top: 3px;
+  }
+  .leadership-title {
+    font-weight: 500;
+    font-size: 0.97rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .leadership-org {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    font-weight: 300;
+    margin-bottom: 0.4rem;
+  }
+  .leadership-desc {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-inner {
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .contact-inner .section-rule { margin: 1.2rem auto 2.8rem; }
+  .contact-inner p {
+    color: var(--ink-muted);
+    font-weight: 300;
+    margin-bottom: 2.4rem;
+    font-size: 0.97rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .contact-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .contact-icon { font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 300;
+    background: var(--bg);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-avatar { width: 110px; height: 110px; }
+    .avatar-initials { font-size: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .project-card { grid-template-columns: auto 1fr; }
+    .project-arrow { display: none; }
+    .leadership-item { grid-template-columns: 60px 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Victor Adewumi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#leadership">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-tag">Frontend &amp; Mobile Developer</p>
+        <h1 class="hero-name">Victor<br><em>Adewumi.</em></h1>
+        <p class="hero-bio">
+          Computer Science graduate from ATBU Bauchi (Second Class Upper, 2025),
+          building clean mobile and web experiences with React Native, Expo, and JavaScript.
+          Community leader, tech event organiser, and lifelong learner.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <span class="avatar-initials">VA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label reveal">Background</p>
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="section-rule reveal"></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a frontend and mobile developer based in Bauchi, Nigeria. I recently graduated with a Second Class Upper Honours degree in Computer Science from Abubakar Tafawa Balewa University (ATBU), where I built a strong foundation in software engineering, data structures, and mobile application development.</p>
+          <p>I work primarily with React Native and Expo to build mobile apps, and React for the web. I enjoy turning ideas into clean, functional interfaces — writing code that is organised, readable, and easy to maintain.</p>
+          <p>Beyond code, I'm an active member of Bauchi's developer community — having organised DevFest Bauchi 2025, contributed to GDG Bauchi's Build with AI event, and served in leadership roles in both NACOS and the Nigeria Computer Society.</p>
+        </div>
+        <div class="about-facts reveal">
+          <div class="fact-item">
+            <div class="fact-label">Degree</div>
+            <div class="fact-value">B.Tech Computer Science — 2nd Class Upper</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Institution</div>
+            <div class="fact-value">Abubakar Tafawa Balewa University, Bauchi</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Graduated</div>
+            <div class="fact-value">November 2025</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Focus</div>
+            <div class="fact-value">React Native · Expo · JavaScript</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Location</div>
+            <div class="fact-value">Bauchi, Nigeria 🇳🇬</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label reveal">What I Work With</p>
+      <h2 class="section-title reveal">Skills</h2>
+      <div class="section-rule reveal"></div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Frameworks & Libraries</div>
+          <div class="skill-tags">
+            <span class="tag">React Native</span>
+            <span class="tag">React</span>
+            <span class="tag">Expo</span>
+            <span class="tag">Expo Router</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Tools & Platforms</div>
+          <div class="skill-tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Practices</div>
+          <div class="skill-tags">
+            <span class="tag">REST APIs</span>
+            <span class="tag">Component Design</span>
+            <span class="tag">State Management</span>
+            <span class="tag">Responsive UI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label reveal">What I've Built</p>
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="section-rule reveal"></div>
+      <div class="projects-list">
+
+        <div class="project-card reveal">
+          <div class="project-num">01</div>
+          <div class="project-body">
+            <div class="project-title">Weather App</div>
+            <div class="project-desc">A React Native mobile app displaying real-time weather forecasts based on the user's location. Integrated OpenWeatherMap API with dynamic state management, error handling, and clean responsive UI components.</div>
+            <div class="project-stack">
+              <span class="stack-tag">React Native</span>
+              <span class="stack-tag">Expo</span>
+              <span class="stack-tag">REST API</span>
+              <span class="stack-tag">React Hooks</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-num">02</div>
+          <div class="project-body">
+            <div class="project-title">Stopwatch App</div>
+            <div class="project-desc">A fully functional stopwatch mobile app with start, stop, pause, and lap-recording features. Focused on precise timing logic, smooth UI updates, and reusable component architecture.</div>
+            <div class="project-stack">
+              <span class="stack-tag">React Native</span>
+              <span class="stack-tag">Expo</span>
+              <span class="stack-tag">JavaScript Timers</span>
+              <span class="stack-tag">State Management</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-num">03</div>
+          <div class="project-body">
+            <div class="project-title">Task Manager App</div>
+            <div class="project-desc">A mobile task management app allowing users to create, complete, and delete tasks with persistent local storage via AsyncStorage. Features categorised lists, completion toggles, and priority indicators.</div>
+            <div class="project-stack">
+              <span class="stack-tag">React Native</span>
+              <span class="stack-tag">Expo</span>
+              <span class="stack-tag">AsyncStorage</span>
+              <span class="stack-tag">Local Persistence</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-num">04</div>
+          <div class="project-body">
+            <div class="project-title">Expense Tracker</div>
+            <div class="project-desc">A personal finance tracker app recording income and expense entries with category tagging. Displays running balances and spending breakdowns using computed state from transaction history.</div>
+            <div class="project-stack">
+              <span class="stack-tag">React Native</span>
+              <span class="stack-tag">Expo</span>
+              <span class="stack-tag">Form Handling</span>
+              <span class="stack-tag">Dynamic Filtering</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-num">05</div>
+          <div class="project-body">
+            <div class="project-title">Portfolio Website</div>
+            <div class="project-desc">This personal developer portfolio — built with React and deployed to a custom domain. Fully responsive across mobile and desktop, with project cards, skill listings, and contact information.</div>
+            <div class="project-stack">
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">HTML/CSS</span>
+              <span class="stack-tag">Responsive Design</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="container">
+      <p class="section-label reveal">Giving Back</p>
+      <h2 class="section-title reveal">Leadership &amp; Community</h2>
+      <div class="section-rule reveal"></div>
+      <div class="leadership-list">
+
+        <div class="leadership-item reveal">
+          <div class="leadership-year">2025</div>
+          <div>
+            <div class="leadership-title">Head of Logistics</div>
+            <div class="leadership-org">DevFest Bauchi 2025 — GDG Bauchi</div>
+            <div class="leadership-desc">Led end-to-end logistics operations for one of Bauchi's largest developer community events — covering venue setup, materials sourcing, volunteer coordination, and on-the-day execution across all event tracks.</div>
+          </div>
+        </div>
+
+        <div class="leadership-item reveal">
+          <div class="leadership-year">2024–25</div>
+          <div>
+            <div class="leadership-title">Director of Welfare</div>
+            <div class="leadership-org">NACOS — National Association of Computer Science Students, ATBU Chapter</div>
+            <div class="leadership-desc">Served on the executive council, overseeing student welfare programmes, representing student interests, and contributing to the strategic planning of chapter events, workshops, and academic outreach.</div>
+          </div>
+        </div>
+
+        <div class="leadership-item reveal">
+          <div class="leadership-year">2025</div>
+          <div>
+            <div class="leadership-title">Event Organiser</div>
+            <div class="leadership-org">Build with AI — GDG Bauchi</div>
+            <div class="leadership-desc">Part of the core organising team for GDG Bauchi's Build with AI event, supporting speaker coordination, session scheduling, and attendee engagement for a community focused on AI development tools.</div>
+          </div>
+        </div>
+
+        <div class="leadership-item reveal">
+          <div class="leadership-year">2025</div>
+          <div>
+            <div class="leadership-title">Organising Committee Member</div>
+            <div class="leadership-org">Nigeria Computer Society (NCS) — ATBU Induction Ceremony</div>
+            <div class="leadership-desc">Contributed to the planning and execution of the NCS induction ceremony at ATBU, assisting with logistics, registration, and ceremony proceedings for incoming student members.</div>
+          </div>
+        </div>
+
+        <div class="leadership-item reveal">
+          <div class="leadership-year">2025–</div>
+          <div>
+            <div class="leadership-title">Student Member</div>
+            <div class="leadership-org">Nigeria Computer Society (NCS)</div>
+            <div class="leadership-desc">Inducted as a student member of the Nigeria Computer Society, the foremost professional body for IT practitioners in Nigeria.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <p class="section-label reveal">Say Hello</p>
+        <h2 class="section-title reveal">Get in Touch</h2>
+        <div class="section-rule reveal"></div>
+        <p class="reveal">I'm open to frontend and mobile development roles, volunteer opportunities, and collaborations. Feel free to reach out — I'd love to hear from you.</p>
+        <div class="contact-links reveal">
+          <a href="mailto:vadewumi21@gmail.com" class="contact-item">
+            <span class="contact-icon">✉</span> vadewumi21@gmail.com
+          </a>
+          <a href="tel:+2349035636296" class="contact-item">
+            <span class="contact-icon">📞</span> 09035636296
+          </a>
+          <a href="https://github.com/" target="_blank" class="contact-item">
+            <span class="contact-icon">⌥</span> GitHub
+          </a>
+          <a href="https://linkedin.com/" target="_blank" class="contact-item">
+            <span class="contact-icon">in</span> LinkedIn
+          </a>
+        </div>
+        <a href="#" class="btn btn-primary reveal" onclick="window.print(); return false;">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Designed &amp; built by Victor Adewumi &nbsp;·&nbsp; Bauchi, Nigeria &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
